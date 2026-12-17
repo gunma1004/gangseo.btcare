@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import date
 import html
 
-SITE_URL = "https://gangseo.btcare.pages.dev"
+SITE_URL = "https://gangseo-btcare.pages.dev/"
 SITE_NAME = "강서뷰티정보"
 TODAY = date.today().isoformat()
 OUT_DIR = Path("dist")
