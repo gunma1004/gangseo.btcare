@@ -2,8 +2,18 @@ from pathlib import Path
 from datetime import date
 import html
 
-SITE_URL = "https://gangseo-btcare.pages.dev/"
+SITE_URL = "https://gangseo-btcare.pages.dev"
 SITE_NAME = "강서뷰티정보"
+REGION_NAME = "강서구"
+DISTRICTS = [
+    ("deungchon", "등촌동", "등촌역·등촌1~3동 인근 주거 생활권의 보습·두피·데일리 케어 가이드입니다."),
+    ("hwagok", "화곡동", "화곡역·까치산역 주변 주거 밀집 지역의 환절기 피부·바디 관리 가이드입니다."),
+    ("magok", "마곡동", "마곡지구·마곡나루역 업무 및 주거 환경에 맞춘 컨디션·보습 관리 가이드입니다."),
+    ("balsan", "발산동", "발산역 일대 출퇴근·생활 동선에 맞춘 피부 진정 및 바디 리듬 관리 가이드입니다."),
+    ("gayang", "가양동", "가양역·한강 인근 주거 생활권의 수분 유지 및 두피·모발 케어 가이드입니다."),
+    ("yeomchang", "염창동", "염창역 일대 생활 환경과 계절 변화에 따른 피부·바디 관리 가이드입니다."),
+    ("banghwa", "방화동", "방화역·개화산 인근 생활권의 건조 완화 및 일상 케어 가이드입니다."),
+]
 TODAY = date.today().isoformat()
 OUT_DIR = Path("dist")
 
@@ -14,21 +24,21 @@ CATEGORIES = [
         "name": "스킨케어 가이드",
         "order": 1,
         "enabled": True,
-        "description": "피부 보습 루틴, 세안 습관, 장벽 관리 등 피부 컨디션 유지를 위한 정보성 가이드입니다.",
+        "description": f"{REGION_NAME} 생활 환경과 계절 변화를 고려한 피부 보습 루틴, 세안 습관, 장벽 관리 정보성 가이드입니다.",
     },
     {
         "slug": "body-care",
         "name": "바디케어 가이드",
         "order": 2,
         "enabled": True,
-        "description": "건조 부위 보습, 일상 속 바디 컨디션 관리 등 몸의 케어 습관을 다룬 정보성 가이드입니다.",
+        "description": f"{REGION_NAME} 일상 속 건조 부위 보습, 장시간 활동 후 바디 컨디션 관리 습관을 다룬 정보성 가이드입니다.",
     },
     {
         "slug": "hair-scalp",
         "name": "헤어·두피 케어",
         "order": 3,
         "enabled": True,
-        "description": "두피 클렌징 습관, 모발 손상 예방, 열기구 사용 시 관리 기준을 정리한 정보성 가이드입니다.",
+        "description": f"{REGION_NAME} 환경에서의 두피 클렌징 습관, 모발 손상 예방, 열기구 사용 시 관리 기준을 정리한 정보성 가이드입니다.",
     },
 ]
 
@@ -37,8 +47,9 @@ ARTICLES = [
     {
         "category_slug": "skin-care",
         "slug": "barrier-moisture-routine",
-        "title": "환절기 속당김이 느껴질 때 점검할 기초 보습 순서",
-        "summary": "기온과 습도 변화로 피부 속당김이 나타날 때 세안 직후 보습 단계와 제형을 점검하는 기본 기준을 정리했습니다.",
+        "title": f"{REGION_NAME} 환절기 속당김이 느껴질 때 점검할 기초 보습 순서",
+        "summary": f"{REGION_NAME} 일교차와 실내외 습도 변화로 피부 속당김이 나타날 때 세안 직후 보습 단계와 제형을 점검하는 기본 기준을 정리했습니다.",
+        "districts": ["deungchon", "hwagok", "magok"],
         "sections": [
             (
                 "왜 환절기에 속당김이 쉽게 나타날까",
@@ -57,8 +68,9 @@ ARTICLES = [
     {
         "category_slug": "skin-care",
         "slug": "cleansing-temperature-habit",
-        "title": "민감해진 피부 컨디션을 위한 세안 온도와 클렌징 습관",
+        "title": f"민감해진 피부 컨디션을 위한 세안 온도와 클렌징 습관 ({REGION_NAME} 케어)",
         "summary": "피부가 예민해졌을 때 피해야 할 세안 습관과 자극을 줄이기 위한 클렌징 기본 원칙을 안내합니다.",
+        "districts": ["balsan", "gayang", "yeomchang"],
         "sections": [
             (
                 "세안 온도가 중요한 이유",
@@ -77,8 +89,9 @@ ARTICLES = [
     {
         "category_slug": "body-care",
         "slug": "dry-spot-body-care",
-        "title": "건조해지기 쉬운 팔꿈치·뒤꿈치 부위 바디케어 루틴",
+        "title": f"건조해지기 쉬운 팔꿈치·뒤꿈치 부위 바디케어 루틴 | {REGION_NAME} 데일리 케어",
         "summary": "각질이 두꺼워지고 건조해지기 쉬운 팔꿈치와 뒤꿈치 부위의 관리 순서와 보습 팁을 정리했습니다.",
+        "districts": ["hwagok", "banghwa"],
         "sections": [
             (
                 "특정 부위가 더 쉽게 건조해지는 이유",
@@ -97,8 +110,9 @@ ARTICLES = [
     {
         "category_slug": "body-care",
         "slug": "daily-body-recovery-tip",
-        "title": "장시간 앉아 있거나 서 있는 날 이후 바디 컨디션 관리 팁",
+        "title": f"장시간 앉아 있거나 서 있는 날 이후 바디 컨디션 관리 팁 ({REGION_NAME})",
         "summary": "일상에서 같은 자세를 오래 유지한 날 이후 바디 긴장을 풀고 회복 리듬을 잡기 위한 실용적 팁입니다.",
+        "districts": ["magok", "balsan", "deungchon"],
         "sections": [
             (
                 "동일 자세 유지가 남기는 부담",
@@ -117,8 +131,9 @@ ARTICLES = [
     {
         "category_slug": "hair-scalp",
         "slug": "scalp-shampoo-massage",
-        "title": "두피 유·수분 균형을 위한 올바른 샴푸와 두피 마사지법",
+        "title": f"두피 유·수분 균형을 위한 올바른 샴푸와 두피 마사지법 ({REGION_NAME} 헤어·두피)",
         "summary": "두피 청결 유지와 자극 완화를 위해 샴푸 전후에 체크해야 할 단계별 관리 정보를 담았습니다.",
+        "districts": ["gayang", "yeomchang", "deungchon"],
         "sections": [
             (
                 "샴푸 전 준비 단계",
@@ -137,8 +152,9 @@ ARTICLES = [
     {
         "category_slug": "hair-scalp",
         "slug": "heat-styling-protection",
-        "title": "드라이기·고데기 사용 시 모발 손상을 줄이는 관리 습관",
+        "title": f"드라이기·고데기 사용 시 모발 손상을 줄이는 관리 습관 ({REGION_NAME})",
         "summary": "열 스타일링 기기를 사용할 때 모발 건조도와 열 노출을 관리해 손상을 줄이는 방법을 정리했습니다.",
+        "districts": ["magok", "hwagok", "banghwa"],
         "sections": [
             (
                 "열기구 사용 전 확인해야 할 점",
@@ -153,11 +169,13 @@ ARTICLES = [
                 "열 사용 후에는 모발 끝부분 중심으로 에센스나 트리트먼트를 활용해 건조함을 보완해 주는 것이 좋습니다.",
             ),
         ],
-    },{
+    },
+    {
         "category_slug": "skin-care",
         "slug": "sunscreen-selection-and-reapply",
-        "title": "자외선 차단제 선택과 덧바르기 기준: 일상에서 확인해야 할 점",
+        "title": f"자외선 차단제 선택과 덧바르기 기준: {REGION_NAME} 일상 체크포인트",
         "summary": "야외 활동이나 창가 생활이 잦을 때 자외선 차단제를 고르고 유지하는 데 참고할 기본 기준을 정리했습니다.",
+        "districts": ["magok", "gayang", "banghwa"],
         "sections": [
             (
                 "왜 자외선 관리가 중요할까",
@@ -176,8 +194,9 @@ ARTICLES = [
     {
         "category_slug": "skin-care",
         "slug": "gentle-exfoliation-cycle",
-        "title": "각질 케어 주기와 방법: 자극을 줄이는 관리 원칙",
+        "title": f"각질 케어 주기와 방법: 자극을 줄이는 관리 원칙 ({REGION_NAME} 스킨케어)",
         "summary": "피부 표면이 거칠거나 메이크업 밀착이 떨어질 때 과도한 자극 없이 각질을 관리하는 방법을 안내합니다.",
+        "districts": ["deungchon", "gayang", "balsan"],
         "sections": [
             (
                 "각질이 쌓였다고 느껴질 때의 원인",
@@ -196,8 +215,9 @@ ARTICLES = [
     {
         "category_slug": "body-care",
         "slug": "post-shower-body-moisture-timing",
-        "title": "샤워 후 바디 보습 타이밍: 수분 증발을 줄이는 습관",
+        "title": f"샤워 후 바디 보습 타이밍: 수분 증발을 줄이는 습관 ({REGION_NAME})",
         "summary": "샤워 뒤 피부가 급격히 건조해지는 것을 막기 위해 보습제를 바르는 시점과 방법을 정리했습니다.",
+        "districts": ["hwagok", "yeomchang", "banghwa"],
         "sections": [
             (
                 "샤워 직후 건조해지는 이유",
@@ -216,8 +236,9 @@ ARTICLES = [
     {
         "category_slug": "body-care",
         "slug": "seasonal-body-condition-balance",
-        "title": "계절 변화에 따른 바디 컨디션·보습 밸런스 관리",
+        "title": f"계절 변화에 따른 {REGION_NAME} 바디 컨디션·보습 밸런스 관리",
         "summary": "냉난방 기기 사용과 기온 변화로 바디 피부가 푸석해질 때 일상에서 실천할 관리 팁입니다.",
+        "districts": ["magok", "deungchon", "gayang"],
         "sections": [
             (
                 "환경 변화가 바디에 미치는 영향",
@@ -236,8 +257,9 @@ ARTICLES = [
     {
         "category_slug": "hair-scalp",
         "slug": "rinse-and-drying-scalp-habit",
-        "title": "헹굼과 건조 습관이 두피 컨디션에 미치는 영향",
+        "title": f"헹굼과 건조 습관이 두피 컨디션에 미치는 영향 ({REGION_NAME} 두피 가이드)",
         "summary": "샴푸 이후 헹굼 정도와 말리는 순서가 두피 쾌적함과 모발 상태에 어떤 영향을 주는지 살펴봅니다.",
+        "districts": ["balsan", "hwagok", "yeomchang"],
         "sections": [
             (
                 "세정 잔여물과 습기가 남을 때",
@@ -256,8 +278,9 @@ ARTICLES = [
     {
         "category_slug": "hair-scalp",
         "slug": "post-perm-dye-hair-care",
-        "title": "잦은 펌·염색 이후 모발 건조와 손상 관리 가이드",
+        "title": f"잦은 펌·염색 이후 모발 건조와 손상 관리 가이드 ({REGION_NAME})",
         "summary": "시술 후 푸석해지고 엉킴이 잦아진 모발을 일상에서 관리할 때 체크해야 할 기본 포인트를 정리했습니다.",
+        "districts": ["deungchon", "magok", "banghwa"],
         "sections": [
             (
                 "시술 후 모발 변화",
@@ -280,6 +303,18 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def normalize_path(path: str) -> str:
+    if not path or path == "/":
+        return "/"
+    return "/" + path.strip("/") + "/"
+
+
+def build_url(path: str) -> str:
+    base = SITE_URL.rstrip("/")
+    norm = normalize_path(path)
+    return f"{base}/" if norm == "/" else f"{base}{norm}"
+
+
 def active_categories() -> list[dict]:
     return sorted(
         [c for c in CATEGORIES if c.get("enabled", True)],
@@ -291,6 +326,10 @@ def category_map() -> dict[str, dict]:
     return {c["slug"]: c for c in CATEGORIES}
 
 
+def district_map() -> dict[str, tuple[str, str]]:
+    return {slug: (name, desc) for slug, name, desc in DISTRICTS}
+
+
 def render_nav(active_slug: str | None = None) -> str:
     items = [
         f'<a href="/" class="nav-link{" active" if active_slug == "home" else ""}">홈</a>'
@@ -299,6 +338,12 @@ def render_nav(active_slug: str | None = None) -> str:
         slug = cat["slug"]
         is_active = " active" if active_slug == slug else ""
         items.append(f'<a href="/{slug}/" class="nav-link{is_active}">{esc(cat["name"])}</a>')
+    for d_slug, d_name, _ in DISTRICTS:
+        d_path_key = f"area-{d_slug}"
+        is_active = " active" if active_slug == d_path_key else ""
+        items.append(
+            f'<a href="/areas/{d_slug}/" class="nav-link{is_active}">{esc(REGION_NAME)} {esc(d_name)}</a>'
+        )
     return "\n        ".join(items)
 
 
@@ -310,7 +355,7 @@ def render_layout(
     active_nav: str,
     body_html: str,
 ) -> str:
-    canonical_url = f"{SITE_URL}{canonical_path}"
+    canonical_url = build_url(canonical_path)
     nav_html = render_nav(active_nav)
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -444,8 +489,8 @@ def render_layout(
   <header>
     <div class="container" style="padding-top: 20px; padding-bottom: 20px;">
       <div class="brand"><a href="/">{esc(SITE_NAME)}</a></div>
-      <div class="brand-sub">피부·바디·헤어 뷰티·케어 정보성 가이드</div>
-      <nav aria-label="주요 카테고리">
+      <div class="brand-sub">{esc(REGION_NAME)} · 피부·바디·헤어 뷰티·케어 정보성 가이드</div>
+      <nav aria-label="주요 카테고리 및 지역">
         {nav_html}
       </nav>
     </div>
@@ -456,7 +501,7 @@ def render_layout(
   </main>
 
   <footer>
-    {esc(SITE_NAME)} · 일반 정보성 케어 가이드 제공 사이트
+    {esc(SITE_NAME)} ({esc(REGION_NAME)}) · 일반 정보성 케어 가이드 제공 사이트
   </footer>
 </body>
 </html>
@@ -479,7 +524,8 @@ def build() -> None:
 
     cats = active_categories()
     cat_lookup = category_map()
-    urls: list[str] = [f"{SITE_URL}/"]
+    dist_lookup = district_map()
+    urls: list[str] = [build_url("/")]
 
     # 1. 홈 페이지
     cat_cards = []
@@ -487,9 +533,22 @@ def build() -> None:
         cat_cards.append(
             f"""
             <a href="/{esc(c['slug'])}/" class="card">
-              <span class="badge">카테고리</span>
+              <span class="badge">{esc(REGION_NAME)} 카테고리</span>
               <h2>{esc(c['name'])}</h2>
               <p>{esc(c['description'])}</p>
+            </a>
+            """
+        )
+
+    area_cards = []
+    for d_slug, d_name, d_desc in DISTRICTS:
+        area_path = f"/areas/{d_slug}/"
+        area_cards.append(
+            f"""
+            <a href="{esc(area_path)}" class="card">
+              <span class="badge">{esc(REGION_NAME)} 동별 가이드</span>
+              <h3>{esc(REGION_NAME)} {esc(d_name)}</h3>
+              <p>{esc(d_desc)}</p>
             </a>
             """
         )
@@ -510,14 +569,21 @@ def build() -> None:
 
     home_body = f"""
     <section class="hero">
-      <h1>피부·바디·헤어 케어 정보 가이드</h1>
-      <p>일상에서 참고할 수 있는 피부 기초 관리, 바디 컨디션 케어, 두피·모발 관리 습관을 정리한 정보성 페이지입니다.</p>
+      <h1>{esc(REGION_NAME)} 피부·바디·헤어 케어 정보 가이드</h1>
+      <p>{esc(REGION_NAME)} 생활 환경과 계절 변화에 맞춰 참고할 수 있는 피부 기초 관리, 바디 컨디션 케어, 두피·모발 관리 정보를 정리한 페이지입니다.</p>
     </section>
 
     <section>
-      <h2 class="section-title">주요 케어 카테고리</h2>
+      <h2 class="section-title">{esc(REGION_NAME)} 주요 케어 카테고리</h2>
       <div class="grid">
         {''.join(cat_cards)}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">{esc(REGION_NAME)} 동별 케어 페이지</h2>
+      <div class="grid">
+        {''.join(area_cards)}
       </div>
     </section>
 
@@ -531,8 +597,8 @@ def build() -> None:
     write_file(
         "index.html",
         render_layout(
-            title=f"{SITE_NAME} | 피부·바디·헤어 케어 정보 가이드",
-            description="피부, 바디, 헤어 관리에 도움이 되는 비홍보성 뷰티·케어 정보성 가이드를 제공합니다.",
+            title=f"{SITE_NAME} | {REGION_NAME} 피부·바디·헤어 케어 정보 가이드",
+            description=f"{REGION_NAME} 및 주요 동별 피부, 바디, 헤어 관리에 도움이 되는 정보성 가이드를 제공합니다.",
             canonical_path="/",
             active_nav="home",
             body_html=home_body,
@@ -544,13 +610,13 @@ def build() -> None:
         c_slug = c["slug"]
         c_name = c["name"]
         c_path = f"/{c_slug}/"
-        urls.append(f"{SITE_URL}{c_path}")
+        urls.append(build_url(c_path))
 
         cat_articles = [a for a in ARTICLES if a["category_slug"] == c_slug]
         art_cards = []
         for art in cat_articles:
             a_path = f"/{c_slug}/{art['slug']}/"
-            urls.append(f"{SITE_URL}{a_path}")
+            urls.append(build_url(a_path))
             art_cards.append(
                 f"""
                 <a href="{esc(a_path)}" class="card">
@@ -572,12 +638,22 @@ def build() -> None:
                     """
                 )
 
+            related_area_names = [
+                f"{REGION_NAME} {dist_lookup[ds][0]}"
+                for ds in art.get("districts", [])
+                if ds in dist_lookup
+            ]
+            area_line = ""
+            if related_area_names:
+                area_line = f'<p class="article-summary" style="margin-top:8px;">관련 지역: {esc(", ".join(related_area_names))}</p>'
+
             article_body = f"""
             <article class="article-body">
               <div class="box article-header">
-                <span class="badge">{esc(c_name)}</span>
+                <span class="badge">{esc(c_name)} · {esc(REGION_NAME)}</span>
                 <h1>{esc(art['title'])}</h1>
                 <p class="article-summary">{esc(art['summary'])}</p>
+                {area_line}
               </div>
               {''.join(sections_html)}
             </article>
@@ -595,7 +671,7 @@ def build() -> None:
 
         cat_body = f"""
         <section class="box cat-header">
-          <h1>{esc(c_name)}</h1>
+          <h1>{esc(c_name)} ({esc(REGION_NAME)})</h1>
           <p>{esc(c['description'])}</p>
         </section>
         <section>
@@ -608,7 +684,7 @@ def build() -> None:
         write_file(
             f"{c_slug}/index.html",
             render_layout(
-                title=f"{c_name} | {SITE_NAME}",
+                title=f"{c_name} ({esc(REGION_NAME)}) | {SITE_NAME}",
                 description=c["description"],
                 canonical_path=c_path,
                 active_nav=c_slug,
@@ -616,7 +692,53 @@ def build() -> None:
             ),
         )
 
-    # 3. sitemap.xml 및 robots.txt 생성
+    # 3. 동별 하위 페이지 생성 (/areas/{d_slug}/index.html)
+    for d_slug, d_name, d_desc in DISTRICTS:
+        d_path = f"/areas/{d_slug}/"
+        urls.append(build_url(d_path))
+
+        matched_articles = [a for a in ARTICLES if d_slug in a.get("districts", [])]
+        if not matched_articles:
+            matched_articles = ARTICLES
+
+        d_cards = []
+        for art in matched_articles:
+            c_info = cat_lookup.get(art["category_slug"], {"name": art["category_slug"]})
+            a_path = f"/{art['category_slug']}/{art['slug']}/"
+            d_cards.append(
+                f"""
+                <a href="{esc(a_path)}" class="card">
+                  <span class="badge">{esc(c_info['name'])} · {esc(d_name)}</span>
+                  <h2>{esc(art['title'])}</h2>
+                  <p>{esc(art['summary'])}</p>
+                </a>
+                """
+            )
+
+        area_body = f"""
+        <section class="box cat-header">
+          <h1>{esc(REGION_NAME)} {esc(d_name)} 케어 가이드</h1>
+          <p>{esc(d_desc)}</p>
+        </section>
+        <section>
+          <h2 class="section-title">{esc(REGION_NAME)} {esc(d_name)} 관련 가이드</h2>
+          <div class="grid">
+            {''.join(d_cards)}
+          </div>
+        </section>
+        """
+        write_file(
+            f"areas/{d_slug}/index.html",
+            render_layout(
+                title=f"{REGION_NAME} {d_name} 케어 가이드 | {SITE_NAME}",
+                description=d_desc,
+                canonical_path=d_path,
+                active_nav=f"area-{d_slug}",
+                body_html=area_body,
+            ),
+        )
+
+    # 4. sitemap.xml 및 robots.txt 생성
     sitemap_entries = "\n".join(
         f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
         for u in urls
@@ -631,7 +753,7 @@ def build() -> None:
     robots_txt = f"""User-agent: *
 Allow: /
 
-Sitemap: {SITE_URL}/sitemap.xml
+Sitemap: {SITE_URL.rstrip('/')}/sitemap.xml
 """
     write_file("robots.txt", robots_txt)
     print(f"빌드 완료: 총 {len(urls)}개 URL 생성됨 -> {OUT_DIR.resolve()}")
